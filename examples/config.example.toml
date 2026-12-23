@@ -1,0 +1,16 @@
+
+[scan]
+concurrency = 10
+per_host_concurrency = 5
+timeout = 10
+queue_size = 100
+method = "GET"
+request_interval = 0
+
+[output]
+format = "json"
+filename = "fuzzy-results.json"
+
+[security]
+scope = "loopback-only"
+follow_redirects = false
