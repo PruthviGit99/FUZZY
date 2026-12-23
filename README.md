@@ -16,7 +16,9 @@ Developed by **Pruthvi** · [GitHub (@PruthviGit99)](https://github.com/PruthviG
 
 ---
 
-![FUZZY Demo](fuzzy-demo.png)
+<div align="center">
+  <img src="fuzzy-demo.png" alt="FUZZY Demo" width="320">
+</div>
 
 **FUZZY** is a Python-based asynchronous web content discovery tool designed to identify accessible resources, directories, and files through configurable wordlists. It combines concurrent HTTP requests, flexible response filtering, and structured reporting to make content discovery fast and easy to analyze.
 
