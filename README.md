@@ -44,7 +44,7 @@ Developed by **Pruthvi** · [GitHub (@PruthviGit99)](https://github.com/PruthviG
 ### Clone the Repository
 
 ```bash
-git clone [https://github.com/PruthviGit99/FUZZY.git](https://github.com/PruthviGit99/FUZZY.git)
+git clone https://github.com/PruthviGit99/FUZZY.git
 cd FUZZY
 
 ```
@@ -96,7 +96,7 @@ FUZZY uses a URL template containing the `FUZZ` placeholder.
 **Basic syntax:**
 
 ```bash
-fuzzy -u [http://127.0.0.1:8000/FUZZ](http://127.0.0.1:8000/FUZZ) -w words.txt
+fuzzy -u http://127.0.0.1:8000/FUZZ -w words.txt
 
 ```
 
@@ -104,7 +104,7 @@ fuzzy -u [http://127.0.0.1:8000/FUZZ](http://127.0.0.1:8000/FUZZ) -w words.txt
 
 ```bash
 fuzzy \
-  -u [http://127.0.0.1:8000/FUZZ](http://127.0.0.1:8000/FUZZ) \
+  -u http://127.0.0.1:8000/FUZZ \
   -w /path/to/wordlist.txt
 
 ```
@@ -113,7 +113,7 @@ fuzzy \
 
 ```bash
 fuzzy \
-  -u [http://127.0.0.1:8000/FUZZ](http://127.0.0.1:8000/FUZZ) \
+  -u http://127.0.0.1:8000/FUZZ \
   -w directories.txt \
   -w common.txt
 
@@ -123,7 +123,7 @@ fuzzy \
 
 ```bash
 fuzzy \
-  -u [http://127.0.0.1:8000/FUZZ](http://127.0.0.1:8000/FUZZ) \
+  -u http://127.0.0.1:8000/FUZZ \
   -w words.txt \
   -e php,html,txt
 
@@ -132,7 +132,7 @@ fuzzy \
 ### Custom HTTP Method
 
 ```bash
-fuzzy -u [http://127.0.0.1:8000/FUZZ](http://127.0.0.1:8000/FUZZ) -w words.txt -m HEAD
+fuzzy -u http://127.0.0.1:8000/FUZZ -w words.txt -m HEAD
 
 ```
 
@@ -184,7 +184,7 @@ Combine filters:
 
 ```bash
 fuzzy \
-  -u [http://127.0.0.1:8000/FUZZ](http://127.0.0.1:8000/FUZZ) \
+  -u http://127.0.0.1:8000/FUZZ \
   -w words.txt \
   --status 200,301 \
   --min-size 100 \
@@ -209,7 +209,7 @@ Example:
 
 ```bash
 fuzzy \
-  -u [http://127.0.0.1:8000/FUZZ](http://127.0.0.1:8000/FUZZ) \
+  -u http://127.0.0.1:8000/FUZZ \
   -w words.txt \
   -t 20 \
   --per-host 10 \
@@ -223,7 +223,7 @@ fuzzy \
 
 ```bash
 fuzzy \
-  -u [http://127.0.0.1:8000/FUZZ](http://127.0.0.1:8000/FUZZ) \
+  -u http://127.0.0.1:8000/FUZZ \
   -w words.txt \
   --header "Authorization: Bearer TOKEN" \
   --header "Accept: application/json" \
@@ -245,13 +245,13 @@ Choose a format using `--format`:
 
 ```bash
 # JSON
-fuzzy -u [http://127.0.0.1:8000/FUZZ](http://127.0.0.1:8000/FUZZ) -w words.txt --format json -o results.json
+fuzzy -u http://127.0.0.1:8000/FUZZ -w words.txt --format json -o results.json
 
 # JSONL
-fuzzy -u [http://127.0.0.1:8000/FUZZ](http://127.0.0.1:8000/FUZZ) -w words.txt --format jsonl -o results.jsonl
+fuzzy -u http://127.0.0.1:8000/FUZZ -w words.txt --format jsonl -o results.jsonl
 
 # CSV
-fuzzy -u [http://127.0.0.1:8000/FUZZ](http://127.0.0.1:8000/FUZZ) -w words.txt --format csv -o results.csv
+fuzzy -u http://127.0.0.1:8000/FUZZ -w words.txt --format csv -o results.csv
 
 ```
 
