@@ -1,436 +1,312 @@
-Let's make FUZZY's README look like a proper open-source security project: professional, visually strong, easy to understand, and ready for GitHub.
+<div align="center">
 
-I'll include the features you've implemented, installation, usage, filters, verbose mode, output formats, examples, project structure, testing, author credit, and responsible-use policy.
+# FUZZY
 
-One important detail: your current engine enforces localhost and loopback-only validation, so the README will accurately describe that restriction rather than advertise public-target scanning.
+### Asynchronous Web Content Discovery Tool
 
-Replace your existing README.md with this:
+[![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
+[![AsyncIO](https://img.shields.io/badge/Engine-asyncio%20%2F%20aiohttp-00ADD8?style=flat-square)](https://docs.aiohttp.org/)
+[![License](https://img.shields.io/badge/License-See%20LICENSE-blue?style=flat-square)](LICENSE)
 
-Writing
+*Find What Others Don't See.*
 
-FUZZY
+Developed by **Pruthvi** · [GitHub (@PruthviGit99)](https://github.com/PruthviGit99)
 
-Find What Others Don't See.
+</div>
 
-Fast. Precise. Relentless.
+---
 
-An asynchronous web content discovery and directory fuzzing tool built with Python. Designed for speed, controlled concurrency, real-time visibility, and clean result reporting.
+**FUZZY** is a Python-based asynchronous web content discovery tool designed to identify accessible resources, directories, and files through configurable wordlists. It combines concurrent HTTP requests, flexible response filtering, and structured reporting to make content discovery fast and easy to analyze.
 
-<p align="center">
+## Features
 
-!Python !Version !Async !CLI !License
+- **Asynchronous Engine** – Concurrent HTTP requests powered by `asyncio` and `aiohttp`.
+- **Wordlist Support** – Load one or multiple wordlists in a single scan.
+- **Extension Discovery** – Append extensions such as `.php`, `.html`, and `.txt`.
+- **Response Filtering** – Filter results by HTTP status, response size, and content type.
+- **Concurrency Control** – Configure global and per-host request concurrency.
+- **Custom Headers** – Supply custom HTTP headers and `User-Agent` values.
+- **HTTP Methods** – Supports `GET` and `HEAD`.
+- **Redirect Handling** – Reports redirects without automatically following them.
+- **Multiple Output Formats** – Export results as JSON, JSONL, or CSV.
+- **Rich Terminal Interface** – Colored output, terminal tables, and scan summaries.
+- **Configurable Requests** – Adjust timeouts, queue sizes, and request intervals.
 
-</p>
+---
 
-<p align="center"> <b>Developed by Pruthvi</b><br> <a href="https://github.com/PruthviGit99">github.com/PruthviGit99</a> </p>
+## Installation
 
-What is FUZZY?
+### Requirements
 
-FUZZY is an asynchronous web content discovery tool that helps identify accessible paths and resources in authorized local laboratory environments.
+- Python 3.11+
+- `pip`
 
-Instead of checking paths sequentially, FUZZY uses asynchronous request scheduling to process multiple requests concurrently.
+### Clone the Repository
 
-It provides:
-
-- Asynchronous HTTP request processing.
-- Configurable concurrency.
-- Real-time verbose output.
-- Color-coded HTTP status codes.
-- Custom wordlists and extensions.
-- Response filtering.
-- JSON, JSONL, and CSV reporting.
-- Request timeout and rate control.
-- Redirect detection without automatically following redirects.
-- Bounded request queues for controlled resource usage.
-
-The goal: Make web content discovery faster, easier to monitor, and easier to analyze.
-
-Features
-
-Feature | Description
-Async Engine | Concurrent HTTP request processing
-Live Output | See completed requests immediately with -v
-Colorized Status | Easily distinguish HTTP response categories
-Custom Wordlists | Use one or multiple wordlists
-Extension Support | Generate extension-based path variations
-Status Filtering | Include or exclude HTTP status codes
-Size Filtering | Filter responses by minimum or maximum size
-Content-Type Filtering | Match response content types
-Custom Headers | Configure additional HTTP headers
-Concurrency Control | Configure workers and per-host limits
-Rate Control | Set an optional request interval
-Multiple Reports | JSON, JSONL, and CSV
-Redirect Detection | Report redirects without following them
-
-Preview
-
-Example output from a discovery session:
-
-text
-
-Target: http://127.0.0.1:8000/FUZZ
-Method: GET
-Wordlists: 1
-
-200       275   0.034s http://127.0.0.1:8000/robots.txt
-301       795   0.041s http://127.0.0.1:8000/test
-404     12696   0.052s http://127.0.0.1:8000/login
-200      6250   0.067s http://127.0.0.1:8000/sitemap.xml
-
-       FUZZY — Discovery Summary
-
-┏━━━━━━━━━━━━━━┳━━━━━━━━┓
-┃ Metric       ┃ Value  ┃
-┡━━━━━━━━━━━━━━╇━━━━━━━━┩
-│ Completed    │     12 │
-│ Failed       │      0 │
-│ Findings     │     12 │
-│ Elapsed      │  2.20s │
-│ Requests/sec │   5.47 │
-└──────────────┴────────┘
-
-Report saved: fuzzy-results.json
-
-
-Illustrative output.
-
-Installation
-
-Requirements
-
-- Python 3.13+
-- pip
-- Git
-
-Clone the repository
-
-bash
-
-git clone https://github.com/PruthviGit99/FUZZY.git
-
+```bash
+git clone [https://github.com/PruthviGit99/FUZZY.git](https://github.com/PruthviGit99/FUZZY.git)
 cd FUZZY
 
+```
 
-Create a virtual environment
+### Create a Virtual Environment
 
-bash
-
+```bash
 python -m venv .venv
 
+```
 
 Activate it:
 
-Linux / macOS
+**Linux / macOS**
 
-bash
-
+```bash
 source .venv/bin/activate
 
+```
 
-Windows
+**Windows (PowerShell)**
 
-powershell
-
+```powershell
 .venv\Scripts\activate
 
+```
 
-Install dependencies
+### Install Dependencies
 
-bash
-
+```bash
 pip install -r requirements.txt
-
-
-Install FUZZY
-
-bash
-
 pip install -e .
 
+```
 
-Verify installation
+Verify the installation:
 
-bash
-
+```bash
 fuzzy --version
 
+```
 
-bash
+---
 
-fuzzy --help
+## Usage
 
+FUZZY uses a URL template containing the `FUZZ` placeholder.
 
-Quick Start
+**Basic syntax:**
 
-FUZZY currently operates in authorized localhost and loopback laboratory mode.
+```bash
+fuzzy -u [http://127.0.0.1:8000/FUZZ](http://127.0.0.1:8000/FUZZ) -w words.txt
 
-Start a local test server:
+```
 
-bash
+### Basic Discovery
 
-python -m http.server 8000
-
-
-Run FUZZY:
-
-bash
-
+```bash
 fuzzy \
--u http://127.0.0.1:8000/FUZZ \
--w words.txt \
--v
+  -u [http://127.0.0.1:8000/FUZZ](http://127.0.0.1:8000/FUZZ) \
+  -w /path/to/wordlist.txt
 
+```
 
-Replace words.txt with your own wordlist.
+### Multiple Wordlists
 
-Usage
-
-General syntax:
-
-bash
-
-fuzzy -u URL -w WORDLIST [OPTIONS]
-
-
-Basic discovery
-
-bash
-
-fuzzy -u http://127.0.0.1:8000/FUZZ -w words.txt
-
-
-Verbose mode
-
-bash
-
-fuzzy -u http://127.0.0.1:8000/FUZZ -w words.txt -v
-
-
-Displays individual completed HTTP requests in real time.
-
-Multiple verbosity levels
-
-bash
-
-fuzzy -u http://127.0.0.1:8000/FUZZ -w words.txt -vv
-
-
-Note: Additional debug-level output is a planned enhancement unless explicitly implemented.
-
-Quiet mode
-
-bash
-
-fuzzy -u http://127.0.0.1:8000/FUZZ -w words.txt -q
-
-
-Multiple wordlists
-
-bash
-
+```bash
 fuzzy \
--u http://127.0.0.1:8000/FUZZ \
--w words.txt \
--w extensions.txt
+  -u [http://127.0.0.1:8000/FUZZ](http://127.0.0.1:8000/FUZZ) \
+  -w directories.txt \
+  -w common.txt
 
+```
 
-Custom placeholder
+### Extension Discovery
 
-bash
-
+```bash
 fuzzy \
--u http://127.0.0.1:8000/INJECT \
--w words.txt \
--p INJECT
+  -u [http://127.0.0.1:8000/FUZZ](http://127.0.0.1:8000/FUZZ) \
+  -w words.txt \
+  -e php,html,txt
 
+```
 
-Filtering
+### Custom HTTP Method
 
-FUZZY supports several response filters to make results easier to analyze.
+```bash
+fuzzy -u [http://127.0.0.1:8000/FUZZ](http://127.0.0.1:8000/FUZZ) -w words.txt -m HEAD
 
-Include specific status codes
+```
 
-bash
+---
 
-fuzzy -u http://127.0.0.1:8000/FUZZ \
--w words.txt \
---status 200,301,403
+## Response Filtering
 
+FUZZY includes configurable response filters to help narrow down discovery results.
 
-Exclude status codes
+| Option | Description |
+| --- | --- |
+| `--status` | Include specific HTTP status codes |
+| `--exclude-status` | Exclude specific HTTP status codes |
+| `--min-size` | Minimum response size |
+| `--max-size` | Maximum response size |
+| `--content-type` | Filter by response content type |
 
-bash
+### Examples
 
-fuzzy -u http://127.0.0.1:8000/FUZZ \
--w words.txt \
---exclude-status 404,500
+Include selected status codes:
 
+```bash
+--status 200,301,302
 
-Minimum response size
+```
 
-bash
+Exclude unwanted responses:
 
---min-size 100
+```bash
+--exclude-status 404,403
 
+```
 
-Maximum response size
+Filter by response size:
 
-bash
+```bash
+--min-size 100 --max-size 5000
 
---max-size 5000
+```
 
+Filter by content type:
 
-Content-Type filtering
-
-bash
-
+```bash
 --content-type text/html,application/json
 
+```
 
-Combined filtering
+Combine filters:
 
-bash
-
+```bash
 fuzzy \
--u http://127.0.0.1:8000/FUZZ \
--w words.txt \
---status 200,301,403 \
---exclude-status 404 \
---min-size 100 \
---max-size 5000 \
---content-type text/html
+  -u [http://127.0.0.1:8000/FUZZ](http://127.0.0.1:8000/FUZZ) \
+  -w words.txt \
+  --status 200,301 \
+  --min-size 100 \
+  --content-type text/html
 
+```
 
-Extensions
+---
 
-Generate extension-based variations:
+## Performance Configuration
 
-bash
-
-fuzzy \
--u http://127.0.0.1:8000/FUZZ \
--w words.txt \
--e php,html,txt
-
-
-This allows FUZZY to test extension variations generated from your wordlist.
-
-Performance Configuration
-
-FUZZY provides configurable concurrency and request controls.
-
-Option | Description | Default
--t | Concurrent workers | 10
---per-host | Per-host concurrency | 5
---timeout | Request timeout | 10 seconds
---queue-size | Maximum queued work | 100
---interval | Delay between requests | 0
+| Option | Default | Description |
+| --- | --- | --- |
+| `-t, --threads` | `10` | Concurrent workers |
+| `--per-host` | `5` | Per-host concurrency limit |
+| `--timeout` | `10` | Request timeout in seconds |
+| `--queue-size` | `100` | Maximum scheduler queue size |
+| `--interval` | `0` | Delay between requests |
+| `-m, --method` | `GET` | HTTP method |
 
 Example:
 
-bash
-
+```bash
 fuzzy \
--u http://127.0.0.1:8000/FUZZ \
--w words.txt \
--t 20 \
---per-host 10 \
---timeout 15 \
---queue-size 200
+  -u [http://127.0.0.1:8000/FUZZ](http://127.0.0.1:8000/FUZZ) \
+  -w words.txt \
+  -t 20 \
+  --per-host 10 \
+  --timeout 15
 
+```
 
-HTTP Configuration
+---
 
-HTTP methods
+## Custom Headers
 
-bash
+```bash
+fuzzy \
+  -u [http://127.0.0.1:8000/FUZZ](http://127.0.0.1:8000/FUZZ) \
+  -w words.txt \
+  --header "Authorization: Bearer TOKEN" \
+  --header "Accept: application/json" \
+  --user-agent "CustomAgent/1.0"
 
--m GET
+```
 
+---
 
-Or:
+## Output Formats
 
-bash
+| Format | Description |
+| --- | --- |
+| `json` | Structured JSON report |
+| `jsonl` | One JSON object per line |
+| `csv` | Spreadsheet-compatible output |
 
--m HEAD
+Choose a format using `--format`:
 
+```bash
+# JSON
+fuzzy -u [http://127.0.0.1:8000/FUZZ](http://127.0.0.1:8000/FUZZ) -w words.txt --format json -o results.json
 
-Custom headers
+# JSONL
+fuzzy -u [http://127.0.0.1:8000/FUZZ](http://127.0.0.1:8000/FUZZ) -w words.txt --format jsonl -o results.jsonl
 
-bash
+# CSV
+fuzzy -u [http://127.0.0.1:8000/FUZZ](http://127.0.0.1:8000/FUZZ) -w words.txt --format csv -o results.csv
 
---header "Authorization: Bearer TOKEN"
+```
 
+---
 
-Multiple headers can be supplied using repeated arguments.
+## Command Reference
 
-Custom User-Agent
+```text
+usage: fuzzy [options]
 
-bash
+Required:
+  -u, --url URL             URL template containing FUZZ
+  -w, --wordlist WORDLIST   Wordlist file (repeatable)
 
---user-agent "MyCustomAgent/1.0"
+Discovery:
+  -p, --placeholder TEXT    Custom URL placeholder
+  -m, --method METHOD       GET or HEAD
+  -e, --extensions LIST     Extensions separated by commas
 
+Performance:
+  -t, --threads NUMBER      Concurrent workers
+  --per-host NUMBER         Per-host concurrency
+  --timeout SECONDS         Request timeout
+  --queue-size NUMBER       Scheduler queue size
+  --interval SECONDS        Request interval
 
-Output Formats
+Filtering:
+  --status CODES            Include status codes
+  --exclude-status CODES    Exclude status codes
+  --min-size SIZE           Minimum response size
+  --max-size SIZE           Maximum response size
+  --content-type TYPES      Content-type filter
 
-FUZZY supports three report formats.
+HTTP:
+  --header HEADER           Custom HTTP header
+  --user-agent AGENT        Custom User-Agent
 
-JSON
+Reporting:
+  --format FORMAT           json, jsonl, csv
+  -o, --output FILE         Output filename
 
-bash
+Terminal:
+  --no-color                Disable terminal colors
+  --no-animation            Disable banner animation
+  -h, --help                Display help
+  --version                 Display version
+  --list-modules            List available modules
 
---format json -o results.json
+```
 
+---
 
-JSON Lines
+## Project Structure
 
-bash
-
---format jsonl -o results.jsonl
-
-
-CSV
-
-bash
-
---format csv -o results.csv
-
-
-Default output:
-
-bash
-
-fuzzy-results.json
-
-
-Display Options
-
-Option | Description
--v | Show completed requests in real time
--q | Quiet output
---silent | Suppress banner and progress output
---no-color | Disable terminal colors
---no-animation | Disable startup animation
-
-Available Modules
-
-List available modules:
-
-bash
-
-fuzzy --list-modules
-
-
-Currently listed:
-
-- directories
-- extensions
-- recursive
-
-Project Structure
-
-text
-
+```text
 FUZZY/
 │
 ├── fuzzy/
@@ -444,143 +320,92 @@ FUZZY/
 │   ├── reporter.py
 │   ├── scheduler.py
 │   ├── validators.py
+│   ├── wordlist.py
 │   │
 │   └── ui/
 │       ├── banner.py
 │       └── dashboard.py
 │
 ├── tests/
-│   ├── test_cli.py
-│   ├── test_engine.py
-│   ├── test_filters.py
-│   ├── test_validators.py
-│   └── test_wordlist.py
-│
 ├── docs/
 ├── examples/
 ├── CHANGELOG.md
 ├── CONTRIBUTING.md
 ├── LICENSE
+├── SECURITY.md
 ├── pyproject.toml
 ├── requirements.txt
-├── SECURITY.md
 └── README.md
 
+```
 
-Technology Stack
+---
 
-- Python — Core implementation.
-- asyncio — Asynchronous execution.
-- aiohttp — HTTP client.
-- Rich — Terminal interface and formatting.
-- pytest — Automated testing.
-- Ruff — Linting and formatting.
-- mypy — Static type checking.
+## Development & Testing
 
-Development and Testing
+Install development dependencies:
 
-Clone the repository and install development dependencies as configured in the project.
+```bash
+pip install -e ".[dev]"
 
-Run the test suite:
+```
 
-bash
+Run tests:
 
+```bash
 python -m pytest -v
 
+```
 
-Run Ruff:
+Run lint checks:
 
-bash
-
+```bash
 ruff check .
 
+```
 
 Check formatting:
 
-bash
-
+```bash
 ruff format --check .
 
+```
 
-Run type checking:
+Run static type checking:
 
-bash
-
+```bash
 mypy fuzzy
 
+```
 
-Current test status
+---
 
-The project has a test suite containing 20 tests.
+## Security & Responsible Usage
 
-Previously verified:
+FUZZY is intended for authorized security testing and controlled laboratory environments.
 
-- 20 tests passed.
-- Ruff checks passed.
-- Formatting checks passed.
-- mypy reported no issues across 15 source files.
+* Only test systems you own or have explicit permission to assess.
+* Respect network policies and service availability.
+* Configure concurrency and request intervals responsibly.
+* Avoid disrupting production services.
 
-Security and Authorized Usage
+> **Current target validation:** The supplied implementation restricts targets to localhost and loopback addresses.
 
-FUZZY is currently configured for localhost and loopback laboratory testing only.
+See [SECURITY.md](SECURITY.md) for security-related information.
 
-The target validation layer rejects non-loopback destinations and validates substituted URLs before requests are made.
+---
 
-Use FUZZY only against systems you own or have explicit authorization to test.
+## Contributing
 
-Do not attempt to bypass its safety restrictions or use it for unauthorized discovery.
+Contributions, bug reports, and suggestions are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) before submitting changes.
 
-For security concerns, please refer to SECURITY.md.
+## License
 
-Roadmap
+This project is distributed under the license specified in [LICENSE](https://www.google.com/search?q=LICENSE).
 
-Potential future improvements:
+---
 
-- [ ]Live progress dashboard.
-- [ ]Animated request statistics.
-- [ ]Advanced response comparison.
-- [ ]Smart response-size filtering.
-- [ ]Recursive discovery improvements.
-- [ ]Enhanced error reporting.
-- [ ]Improved terminal visualization.
-- [ ]Additional export formats.
-- [ ]More comprehensive test coverage.
-- [ ]Improved documentation.
+**FUZZY**
+*Find What Others Don't See.*
 
-Contributing
-
-Contributions, suggestions, and bug reports are welcome.
-
-1. Fork the repository.
-2. Create a feature branch.
-3. Make your changes.
-4. Run the test suite.
-5. Submit a pull request.
-
-Please read CONTRIBUTING.md before contributing.
-
-License
-
-FUZZY is distributed under the MIT License.
-
-See LICENSE for details.
-
-Author
-
-Pruthvi
-
-Developer of FUZZY.
-
-- GitHub: https://github.com/PruthviGit99
-
-<p align="center">
-
-FUZZY
-
-FIND WHAT OTHERS DON'T SEE.
-
-FAST. PRECISE. RELENTLESS.
-
-— By Pruthvi
-
-</p>
+Developed by **Pruthvi** · [GitHub](https://www.google.com/search?q=https://github.com/PruthviGit99/FUZZY)
